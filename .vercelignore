@@ -1,0 +1,5 @@
+tests/
+base44/test/
+docs/
+.github/
+*.db

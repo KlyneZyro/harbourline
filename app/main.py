@@ -5,7 +5,6 @@ import base64
 import hmac
 import json
 import logging
-from contextlib import asynccontextmanager
 from pathlib import Path
 from urllib.parse import urlencode
 
@@ -71,13 +70,11 @@ def create_app(settings: Settings | None = None, providers: Providers | None = N
     db = Database(s.db_path)
     p = providers or build_providers(s)
 
-    @asynccontextmanager
-    async def lifespan(app: FastAPI):
-        if s.is_fake and db.one("SELECT COUNT(*) AS n FROM clients")["n"] == 0:
-            seed(db, s, utcnow())
-        yield
+    # Seed at start-up rather than in a lifespan hook, so serverless cold starts get demo data too.
+    if s.is_fake and db.one("SELECT COUNT(*) AS n FROM clients")["n"] == 0:
+        seed(db, s, utcnow())
 
-    app = FastAPI(title="Harbourline", version="0.1.0", lifespan=lifespan)
+    app = FastAPI(title="Harbourline", version="0.1.0")
     app.state.db, app.state.providers, app.state.settings = db, p, s
 
     # ------------------------------------------------------------ webhook cores

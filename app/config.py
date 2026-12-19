@@ -10,13 +10,23 @@ def _env(name: str, default: str = "") -> str:
     return os.environ.get(name, default).strip()
 
 
+def _default_db() -> str:
+    # Serverless hosts (Vercel) only allow writes under /tmp; the demo re-seeds on each cold start.
+    return "/tmp/harbourline.db" if os.environ.get("VERCEL") else "harbourline.db"
+
+
+def _default_base_url() -> str:
+    host = os.environ.get("VERCEL_PROJECT_PRODUCTION_URL") or os.environ.get("VERCEL_URL")
+    return f"https://{host}" if host else "http://localhost:8000"
+
+
 @dataclass(frozen=True)
 class Settings:
     # "fake" runs every provider in-process (no accounts, no cost).
     # "live" calls Twilio, Gmail, Australia Post and Stripe for real.
     provider_mode: str = field(default_factory=lambda: _env("PROVIDER_MODE", "fake"))
-    db_path: str = field(default_factory=lambda: _env("DB_PATH", "harbourline.db"))
-    public_base_url: str = field(default_factory=lambda: _env("PUBLIC_BASE_URL", "http://localhost:8000"))
+    db_path: str = field(default_factory=lambda: _env("DB_PATH", _default_db()))
+    public_base_url: str = field(default_factory=lambda: _env("PUBLIC_BASE_URL", _default_base_url()))
     business_name: str = field(default_factory=lambda: _env("BUSINESS_NAME", "Saltbush Physio & Pilates"))
     business_tz: str = field(default_factory=lambda: _env("BUSINESS_TZ", "Australia/Sydney"))
     staff_email: str = field(default_factory=lambda: _env("STAFF_EMAIL", "frontdesk@saltbush.example"))

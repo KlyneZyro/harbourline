@@ -26,6 +26,7 @@ function render() {
   $("#biz").textContent = state.business;
   $("#tz").textContent = state.tz.replace("_", " ");
   $("#mode").textContent = state.mode === "live" ? "Live providers" : "Demo mode · fake providers";
+  $("#demo-note").hidden = state.mode === "live";
   renderSessions(); renderThread(); renderActivity(); renderShipments(); renderEmails(); renderPayments(); renderSelects();
 }
 
