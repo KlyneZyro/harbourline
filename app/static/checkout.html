@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%2214%22 fill=%22%232f5d50%22/%3E%3Ccircle cx=%2220%22 cy=%2216%22 r=%227%22 fill=%22%23d65f36%22/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test checkout</title><link rel="stylesheet" href="/static/app.css"></head>
+<body class="checkout-page">
+<main class="checkout">
+  <p class="eyebrow">Stripe Checkout · test mode stand-in</p>
+  <h1>{{service}}</h1>
+  <p class="amount">A$ {{amount}}</p>
+  <div class="card-fake mono">4242 4242 4242 4242 · 12/34 · 123</div>
+  <form method="post" action="/demo/checkout/{{id}}/pay"><button class="btn primary wide">Pay A$ {{amount}}</button></form>
+  <p class="hint">Paying here sends a signed <code>checkout.session.completed</code> event to <code>/webhooks/stripe</code>.
+  The booking is marked paid only by that webhook, never by this redirect.</p>
+  <p class="mono small">{{id}}</p>
+</main>
+</body></html>

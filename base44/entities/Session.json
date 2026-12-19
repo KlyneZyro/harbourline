@@ -1,0 +1,46 @@
+{
+  "name": "Session",
+  "type": "object",
+  "properties": {
+    "client_id": {
+      "type": "string"
+    },
+    "starts_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "service": {
+      "type": "string"
+    },
+    "practitioner": {
+      "type": "string"
+    },
+    "price_cents": {
+      "type": "integer"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "booked",
+        "confirmed",
+        "cancelled",
+        "reschedule_requested"
+      ],
+      "default": "booked"
+    },
+    "paid": {
+      "type": "boolean",
+      "default": false
+    },
+    "confirm_sent_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "client_id",
+    "starts_at",
+    "service",
+    "price_cents"
+  ]
+}

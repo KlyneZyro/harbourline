@@ -1,0 +1,42 @@
+{
+  "name": "Shipment",
+  "type": "object",
+  "properties": {
+    "client_id": {
+      "type": "string"
+    },
+    "item": {
+      "type": "string"
+    },
+    "to_postcode": {
+      "type": "string"
+    },
+    "service_code": {
+      "type": "string"
+    },
+    "postage_cents": {
+      "type": "integer"
+    },
+    "tracking_id": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "default": "Created"
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "delivered_notified": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "required": [
+    "client_id",
+    "tracking_id"
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "name": "Payment",
+  "type": "object",
+  "properties": {
+    "session_id": {
+      "type": "string"
+    },
+    "checkout_id": {
+      "type": "string"
+    },
+    "checkout_url": {
+      "type": "string"
+    },
+    "amount_cents": {
+      "type": "integer"
+    },
+    "currency": {
+      "type": "string",
+      "default": "aud"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "open",
+        "paid",
+        "failed",
+        "refunded",
+        "expired"
+      ],
+      "default": "open"
+    },
+    "payment_intent_id": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "session_id",
+    "checkout_id",
+    "amount_cents"
+  ]
+}

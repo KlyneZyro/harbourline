@@ -1,0 +1,33 @@
+{
+  "name": "Client",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string"
+    },
+    "phone_e164": {
+      "type": "string",
+      "description": "Australian mobile in E.164, e.g. +61412345678. Inbound SMS are matched on this."
+    },
+    "email": {
+      "type": "string",
+      "format": "email"
+    },
+    "postcode": {
+      "type": "string"
+    },
+    "sms_opt_out": {
+      "type": "boolean",
+      "default": false,
+      "description": "Set by STOP. Never text a client while true (Spam Act 2003)."
+    },
+    "last_autoreply_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "name",
+    "phone_e164"
+  ]
+}

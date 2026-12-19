@@ -1,0 +1,29 @@
+{
+  "//": "Local test harness only. On Base44 these specifiers resolve to the real SDK and runtime.",
+  "imports": {
+    "npm:@base44/sdk": "./test/stubs/sdk.ts",
+    "base44:runtime": "./test/stubs/runtime.ts",
+    "@std/assert": "jsr:@std/assert@1"
+  },
+  "compilerOptions": {
+    "strict": false,
+    "noImplicitAny": false
+  },
+  "lint": {
+    "rules": {
+      "exclude": [
+        "no-explicit-any",
+        "no-unversioned-import",
+        "no-import-prefix"
+      ]
+    },
+    "include": [
+      "functions/"
+    ]
+  },
+  "tasks": {
+    "test": "deno test -A",
+    "check": "deno check functions/*/entry.ts",
+    "lint": "deno lint"
+  }
+}

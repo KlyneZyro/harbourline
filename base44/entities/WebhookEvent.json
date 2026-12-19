@@ -1,0 +1,19 @@
+{
+  "name": "WebhookEvent",
+  "type": "object",
+  "properties": {
+    "provider": {
+      "type": "string"
+    },
+    "event_id": {
+      "type": "string"
+    },
+    "event_type": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "provider",
+    "event_id"
+  ]
+}

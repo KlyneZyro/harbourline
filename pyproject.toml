@@ -1,0 +1,17 @@
+[project]
+name = "harbourline"
+version = "0.1.0"
+description = "Two-way AU SMS, Gmail, Australia Post and Stripe integrations for a booking backend, with Base44 function examples"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["E501", "B008"]

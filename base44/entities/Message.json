@@ -1,0 +1,48 @@
+{
+  "name": "Message",
+  "type": "object",
+  "properties": {
+    "client_id": {
+      "type": "string"
+    },
+    "channel": {
+      "type": "string",
+      "enum": [
+        "sms",
+        "email"
+      ]
+    },
+    "direction": {
+      "type": "string",
+      "enum": [
+        "in",
+        "out"
+      ]
+    },
+    "address": {
+      "type": "string"
+    },
+    "subject": {
+      "type": "string"
+    },
+    "body": {
+      "type": "string"
+    },
+    "intent": {
+      "type": "string"
+    },
+    "provider_id": {
+      "type": "string",
+      "description": "Twilio MessageSid or Gmail message id; used to drop webhook retries."
+    },
+    "status": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "channel",
+    "direction",
+    "address",
+    "body"
+  ]
+}
